@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'mapview-v15';
+const CACHE_VERSION = 'mapview-v16';
 const CACHE_STATIC = `${CACHE_VERSION}-static`;
 const CACHE_FONTS = `${CACHE_VERSION}-fonts`;
 const CACHE_API = `${CACHE_VERSION}-api`;
