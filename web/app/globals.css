@@ -2909,3 +2909,60 @@
     text-align: center;
   }
 }
+
+
+/* ── FIX: keep the mobile toolbar above Leaflet's map stacking context ── */
+#app > header {
+  position: relative;
+  z-index: 3000;
+  isolation: isolate;
+  width: 100%;
+}
+
+#app > main {
+  position: relative;
+  z-index: 0;
+  min-height: 0;
+}
+
+#map-container {
+  position: relative;
+  z-index: 0;
+  min-width: 0;
+}
+
+#map {
+  position: relative;
+  z-index: 0;
+}
+
+/* iOS Safari: Leaflet panes/controls must never paint over the header. */
+@media (max-width: 1024px) {
+  #app {
+    position: relative;
+    isolation: isolate;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  #app > header {
+    position: relative !important;
+    z-index: 3000 !important;
+    flex: 0 0 auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #app > main {
+    position: relative;
+    z-index: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #map-container,
+  #map {
+    position: relative;
+    z-index: 0;
+  }
+}
