@@ -2821,3 +2821,91 @@
     .admin-login-btn { font-size: 0.68rem; padding: 0.3rem 0.55rem; }
     .login-box { padding: 1.2rem; }
   }
+
+
+/* ── MOBILE MAP CONTROLS: keep Leaflet controls in their real corners ── */
+@media (max-width: 1024px) {
+  .leaflet-control-zoom,
+  .leaflet-control-location,
+  .leaflet-control-layers {
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    margin: 8px !important;
+  }
+
+  .leaflet-bottom .leaflet-control {
+    margin-bottom: 10px !important;
+  }
+
+  .leaflet-control-zoom a,
+  .leaflet-control-location a {
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 44px !important;
+    touch-action: manipulation;
+  }
+}
+
+/* iPhone notch/home-indicator spacing and a predictable toolbar hit area */
+@media (max-width: 600px) {
+  #app {
+    height: 100vh;
+    height: 100dvh;
+    height: -webkit-fill-available;
+    min-height: 0;
+  }
+
+  header {
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+
+  header > * {
+    scroll-snap-align: start;
+  }
+
+  .menu-toggle,
+  .btn-cambiar-mapa,
+  .admin-login-btn,
+  .admin-logout-btn,
+  .theme-toggle,
+  .upload-btn {
+    min-height: 40px;
+    touch-action: manipulation;
+  }
+
+  .menu-hint {
+    display: none !important;
+  }
+
+  .leaflet-control-location {
+    margin-bottom: 66px !important;
+  }
+
+  .leaflet-control-zoom {
+    margin-bottom: 10px !important;
+  }
+
+  .leaflet-control-layers {
+    max-width: min(68vw, 260px) !important;
+    margin-bottom: 10px !important;
+  }
+
+  .leaflet-control-layers-expanded {
+    max-height: 30vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workflow-toast {
+    max-width: calc(100vw - 24px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    text-align: center;
+  }
+}
