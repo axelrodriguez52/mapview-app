@@ -234,12 +234,22 @@ export function selectMapFilter(mapId) {
 
 /** Crea el mapa Leaflet, las capas base, el control de ubicación y la capa de polígonos. */
 export function initMap() {
+  const isCompactViewport = window.matchMedia('(max-width: 1024px)').matches;
+
   state.map = L.map('map', {
     center: [19.211, -70.348],
     zoom: 15,
     layers: [initialLayer],
-    zoomControl: true
+    // Leaflet's default top-left zoom control was being pushed with bottom
+    // offsets on mobile while still inside the top control corner.
+    zoomControl: false,
+    tap: true,
+    tapTolerance: 15
   });
+
+  L.control.zoom({
+    position: isCompactViewport ? 'bottomright' : 'topleft'
+  }).addTo(state.map);
 
   L.control.layers(baseMaps, null, { position: 'bottomleft', collapsed: false }).addTo(state.map);
 
@@ -249,6 +259,24 @@ export function initMap() {
     else container.classList.remove('satellite-active');
   });
 
-  new LocationControl().addTo(state.map);
+  new LocationControl({ position: isCompactViewport ? 'bottomright' : 'bottomleft' }).addTo(state.map);
   state.polygonLayerGroup = L.layerGroup().addTo(state.map);
+
+  // Mantiene Leaflet sincronizado con el viewport real de Safari/iOS y con
+  // cambios de orientación, apertura del panel y barras dinámicas del navegador.
+  let resizeFrame = 0;
+  const refreshMapSize = () => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(() => {
+      state.map.invalidateSize({ pan: false, debounceMoveend: true });
+    });
+  };
+  window.addEventListener('resize', refreshMapSize, { passive: true });
+  window.addEventListener('orientationchange', refreshMapSize, { passive: true });
+  window.addEventListener('pageshow', refreshMapSize, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', refreshMapSize, { passive: true });
+  }
+  requestAnimationFrame(() => requestAnimationFrame(refreshMapSize));
+
 }
